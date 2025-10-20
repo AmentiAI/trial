@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom'
-import { Menu, X, Activity, Wallet, Users, TrendingUp, ArrowLeftRight, Database, Droplet, Heart, Eye } from 'lucide-react'
+import { Menu, X, Activity, Wallet, Users, TrendingUp, ArrowLeftRight, Database, Droplet, Heart, Eye, GitCompare, Calculator, PieChart, Coins, Bell, Trophy } from 'lucide-react'
 import Dashboard from './pages/Dashboard'
 import Pools from './pages/Pools'
 import AddressExplorer from './pages/AddressExplorer'
@@ -12,11 +12,23 @@ import Favorites from './pages/Favorites'
 import Watchlist from './pages/Watchlist'
 import ApiTest from './pages/ApiTest'
 import AlkaneKeys from './pages/AlkaneKeys'
+import PoolComparison from './pages/PoolComparison'
+import LiquidityCalculator from './pages/LiquidityCalculator'
+import Portfolio from './pages/Portfolio'
+import TokenExplorer from './pages/TokenExplorer'
+import PriceAlertsManager from './pages/PriceAlertsManager'
+import Leaderboard from './pages/Leaderboard'
 
 const navigation = [
   { name: 'Dashboard', href: '/', icon: Activity },
   { name: 'Pools', href: '/pools', icon: Droplet },
   { name: 'Trading', href: '/trading', icon: TrendingUp },
+  { name: 'Leaderboard', href: '/leaderboard', icon: Trophy },
+  { name: 'Token Explorer', href: '/tokens', icon: Coins },
+  { name: 'Pool Comparison', href: '/compare', icon: GitCompare },
+  { name: 'Portfolio', href: '/portfolio', icon: PieChart },
+  { name: 'LP Calculator', href: '/calculator', icon: Calculator },
+  { name: 'Price Alerts', href: '/alerts', icon: Bell },
   { name: 'Swap Finder', href: '/swap', icon: ArrowLeftRight },
   { name: 'Address Explorer', href: '/address', icon: Wallet },
   { name: 'Holders', href: '/holders', icon: Users },
@@ -24,7 +36,6 @@ const navigation = [
   { name: 'Favorites', href: '/favorites', icon: Heart },
   { name: 'Watchlist', href: '/watchlist', icon: Eye },
   { name: 'Analytics', href: '/analytics', icon: Database },
-  { name: 'API Test', href: '/api-test', icon: Database },
 ]
 
 function Sidebar({ sidebarOpen, setSidebarOpen }) {
@@ -141,6 +152,12 @@ function App() {
               <Route path="/" element={<Dashboard />} />
               <Route path="/pools" element={<Pools />} />
               <Route path="/trading" element={<TradingView />} />
+              <Route path="/leaderboard" element={<Leaderboard />} />
+              <Route path="/tokens" element={<TokenExplorer />} />
+              <Route path="/compare" element={<PoolComparison />} />
+              <Route path="/portfolio" element={<Portfolio />} />
+              <Route path="/calculator" element={<LiquidityCalculator />} />
+              <Route path="/alerts" element={<PriceAlertsManager />} />
               <Route path="/swap" element={<SwapFinder />} />
               <Route path="/address" element={<AddressExplorer />} />
               <Route path="/holders" element={<Holders />} />
