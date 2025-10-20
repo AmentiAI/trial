@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react'
-import { Droplet, Search, RefreshCw, TrendingUp, TrendingDown, ExternalLink, Zap } from 'lucide-react'
+import { Droplet, Search, RefreshCw, TrendingUp, TrendingDown, ExternalLink, Zap, Download } from 'lucide-react'
 import alkaneApi from '../utils/api'
 import { useAutoRefresh } from '../hooks/useAutoRefresh'
+import { useToast } from '../contexts/ToastContext'
+import { exportToCSV, exportToJSON, formatPoolsForExport } from '../utils/export'
+import AdvancedFilter from '../components/AdvancedFilter'
 
 const Pools = () => {
   const [pools, setPools] = useState([])
@@ -10,6 +13,8 @@ const Pools = () => {
   const [currentPage, setCurrentPage] = useState(1)
   const [sortBy, setSortBy] = useState('liquidity')
   const [lastUpdate, setLastUpdate] = useState(new Date())
+  const [filters, setFilters] = useState({})
+  const toast = useToast()
 
   const loadPools = async () => {
     try {
@@ -19,20 +24,60 @@ const Pools = () => {
       if (data && data.poolsArray) {
         setPools(data.poolsArray)
         setLastUpdate(new Date())
+        toast.success(`Loaded ${data.poolsArray.length} pools`, 2000)
       }
     } catch (error) {
       console.error('Failed to load pools:', error)
+      toast.error('Failed to load pools')
     } finally {
       setLoading(false)
     }
   }
+
+  const handleExport = (format) => {
+    try {
+      const exportData = formatPoolsForExport(filteredPools)
+      if (format === 'csv') {
+        exportToCSV(exportData, `alkanes-pools-${Date.now()}.csv`)
+      } else {
+        exportToJSON(filteredPools, `alkanes-pools-${Date.now()}.json`)
+      }
+      toast.success(`Exported ${filteredPools.length} pools as ${format.toUpperCase()}`)
+    } catch (error) {
+      toast.error('Export failed')
+    }
+  }
+
+  const filterFields = [
+    {
+      name: 'source',
+      label: 'Source',
+      type: 'select',
+      options: [
+        { value: 'live', label: 'Live' },
+        { value: 'archived', label: 'Archived' },
+      ],
+    },
+    {
+      name: 'minReserve',
+      label: 'Minimum Reserve',
+      type: 'number',
+      placeholder: 'Enter minimum reserve',
+    },
+  ]
 
   // Auto-refresh every 5 seconds
   useAutoRefresh(loadPools, 5000)
 
   const filteredPools = pools.filter(pool => {
     const poolId = pool.pool || pool.alkane || ''
-    return poolId.toLowerCase().includes(searchTerm.toLowerCase())
+    const matchesSearch = poolId.toLowerCase().includes(searchTerm.toLowerCase())
+    
+    // Apply advanced filters
+    if (filters.source && pool.source !== filters.source) return false
+    if (filters.minReserve && BigInt(pool.base_reserve) < BigInt(filters.minReserve)) return false
+    
+    return matchesSearch
   })
 
   return (
@@ -51,6 +96,26 @@ const Pools = () => {
           <div className="flex items-center space-x-2">
             <Zap className="w-4 h-4 text-yellow-400 animate-pulse" />
             <span className="text-sm text-slate-400">Live</span>
+          </div>
+          <div className="relative group">
+            <button className="btn-secondary flex items-center space-x-2">
+              <Download className="w-4 h-4" />
+              <span>Export</span>
+            </button>
+            <div className="absolute right-0 mt-2 w-48 bg-slate-900 border border-slate-700 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">
+              <button
+                onClick={() => handleExport('csv')}
+                className="w-full text-left px-4 py-2 hover:bg-slate-800 transition-colors rounded-t-lg"
+              >
+                Export as CSV
+              </button>
+              <button
+                onClick={() => handleExport('json')}
+                className="w-full text-left px-4 py-2 hover:bg-slate-800 transition-colors rounded-b-lg"
+              >
+                Export as JSON
+              </button>
+            </div>
           </div>
           <button onClick={loadPools} className="btn-primary flex items-center space-x-2">
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -81,7 +146,18 @@ const Pools = () => {
             <option value="volume">Sort by Volume</option>
             <option value="apy">Sort by APY</option>
           </select>
+          <AdvancedFilter
+            fields={filterFields}
+            onFilterChange={setFilters}
+          />
         </div>
+        {filteredPools.length > 0 && (
+          <div className="mt-4 pt-4 border-t border-slate-700">
+            <p className="text-sm text-slate-400">
+              Showing {filteredPools.length} of {pools.length} pools
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Pools Grid */}

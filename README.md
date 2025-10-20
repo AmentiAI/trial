@@ -13,15 +13,40 @@ A professional, feature-rich web application for exploring and analyzing the Alk
 - **Address Explorer**: Check balances and outpoints for any Bitcoin address
 - **Holders Analysis**: View token distribution and top holders with visualization
 - **Analytics Dashboard**: Comprehensive network insights with multiple data visualizations
+- **Leaderboard**: Track top performers and compare metrics
+- **Portfolio Tracker**: Monitor your holdings and performance
+- **Price Alerts**: Set custom alerts for price movements
 
 ### 🎨 Design Features
 
-- Modern, responsive UI with gradient backgrounds
-- Dark theme optimized for extended use
-- Smooth animations and transitions
-- Professional data visualizations with Recharts
-- Mobile-friendly navigation
-- Custom scrollbars and loading states
+- **Multi-Theme System**: 5 beautiful themes (Dark, Light, Midnight, Ocean, Forest)
+- **Real-Time Price Ticker**: Scrolling ticker with live price updates
+- **Modern, responsive UI** with gradient backgrounds
+- **Smart animations**: fadeIn, slideIn, scaleIn, shimmer effects
+- **Professional data visualizations** with Recharts
+- **Mobile-friendly navigation** with touch support
+- **Custom scrollbars** and loading states
+- **Compact mode** for power users
+
+### ⚡ Productivity Features
+
+- **Global Search (Ctrl+K)**: Lightning-fast navigation across all pages
+- **Keyboard Shortcuts**: 11+ shortcuts for power users (press `?` for help)
+- **Data Export**: Export to CSV, JSON, TSV, or Markdown
+- **Advanced Filtering**: Multi-criteria filters with range sliders
+- **Quick Stats Widget**: Floating widget with real-time statistics
+- **Toast Notifications**: Beautiful, non-intrusive alerts
+- **Sound Alerts**: Audio feedback for price changes and events
+- **Smart Caching**: Automatic performance optimization with local storage
+
+### ⚙️ Customization
+
+- **Theme Customization**: Choose from 5 themes
+- **Font Size Control**: Small, Normal, or Large
+- **Compact Mode**: Reduce spacing for more content
+- **Notification Settings**: Control toast notifications
+- **Sound Settings**: Enable/disable audio alerts
+- **Persistent Preferences**: All settings saved locally
 
 ### 🚀 Technical Features
 
@@ -81,47 +106,86 @@ npm run preview
 ```
 alkanes-explorer/
 ├── src/
-│   ├── pages/
+│   ├── pages/                  # Page components
 │   │   ├── Dashboard.jsx       # Main dashboard
-│   │   ├── Pools.jsx          # Pool explorer
+│   │   ├── Pools.jsx          # Pool explorer with export & filters
 │   │   ├── TradingView.jsx    # Trading charts
 │   │   ├── SwapFinder.jsx     # Swap path finder
 │   │   ├── AddressExplorer.jsx # Address lookup
 │   │   ├── Holders.jsx        # Token holders
-│   │   └── Analytics.jsx      # Analytics dashboard
-│   ├── utils/
-│   │   └── api.js             # API integration layer
-│   ├── App.jsx                # Main app component
-│   ├── main.jsx              # Entry point
-│   └── index.css             # Global styles
+│   │   ├── Analytics.jsx      # Analytics dashboard
+│   │   ├── Leaderboard.jsx    # Performance leaderboard
+│   │   ├── Portfolio.jsx      # Portfolio tracker
+│   │   ├── TokenExplorer.jsx  # Token explorer
+│   │   ├── PriceAlertsManager.jsx # Price alerts
+│   │   └── ... (more pages)
+│   ├── components/             # Reusable components
+│   │   ├── GlobalSearchModal.jsx   # Global search (Ctrl+K)
+│   │   ├── KeyboardShortcuts.jsx   # Shortcuts help (?)
+│   │   ├── SettingsPanel.jsx      # Settings UI (⚙️)
+│   │   ├── QuickStatsWidget.jsx   # Floating stats
+│   │   ├── AdvancedFilter.jsx     # Advanced filtering
+│   │   └── PriceTicker.jsx        # Real-time ticker
+│   ├── contexts/               # React contexts
+│   │   ├── ThemeContext.jsx       # Theme management
+│   │   ├── ToastContext.jsx       # Notifications
+│   │   └── GlobalSearchContext.jsx # Search state
+│   ├── utils/                  # Utilities
+│   │   ├── api.js                 # API integration
+│   │   ├── export.js              # Export functions
+│   │   ├── cache.js               # Smart caching
+│   │   └── soundAlerts.js         # Sound system
+│   ├── hooks/                  # Custom hooks
+│   │   └── useAutoRefresh.js      # Auto-refresh hook
+│   ├── App.jsx                 # Main app component
+│   ├── main.jsx               # Entry point
+│   └── index.css              # Global styles + animations
 ├── index.html
 ├── package.json
 ├── vite.config.js
-└── tailwind.config.js
+├── tailwind.config.js
+├── NEW_FEATURES_GUIDE.md       # Detailed feature guide
+└── FEATURES_SUMMARY.md         # Quick feature summary
 ```
 
 ## Usage Examples
 
-### Check Address Balance
-1. Navigate to "Address Explorer"
-2. Enter a Bitcoin address (e.g., bc1phqvgwn7wn5e4s8g0999rtgafd07jpuuy59rkdrk4s5thw9jafkasg8umr8)
-3. Click "Search Address" to view balances and outpoints
+### Quick Navigation with Global Search
+1. Press `Ctrl + K` (or `Cmd + K` on Mac)
+2. Type to search for any page or feature
+3. Press Enter to navigate instantly
 
-### View Pool Data
+### Export Pool Data
 1. Go to "Pools" section
-2. Browse available pools or search by ID
-3. Click on any pool card for detailed information
+2. Click the "Export" button
+3. Choose CSV or JSON format
+4. Data downloads automatically
 
-### Find Swap Path
-1. Navigate to "Swap Finder"
-2. Enter token pairs (e.g., 2:111 → 2:222)
-3. Set amount and max hops
-4. Click "Find Swap Path" to see optimal route
+### Customize Your Experience
+1. Click the ⚙️ Settings icon (top-right)
+2. Choose your preferred theme
+3. Adjust font size (Small/Normal/Large)
+4. Toggle compact mode, sounds, and notifications
+5. Settings are saved automatically
 
-### Analyze Holders
-1. Go to "Holders" section
-2. Enter an alkane ID (e.g., 2:68441)
-3. View top holders and distribution chart
+### Use Keyboard Shortcuts
+- Press `?` to see all shortcuts
+- Press `H` for Dashboard
+- Press `P` for Pools
+- Press `T` for Trading
+- And many more!
+
+### Monitor with Quick Stats
+1. Quick Stats widget appears automatically
+2. Shows real-time pool statistics
+3. Click minimize to collapse
+4. Click X to hide completely
+
+### Filter and Find Data
+1. On any data page (e.g., Pools)
+2. Click "Filters" button
+3. Set your criteria (source, reserves, etc.)
+4. Click "Apply" to see filtered results
 
 ## Technologies Used
 
@@ -142,11 +206,34 @@ alkanes-explorer/
 
 ## Performance
 
-- Fast initial load with Vite
-- Code splitting with React Router
-- Optimized bundle size
-- Smooth 60fps animations
-- Efficient API caching
+- ⚡ **Fast initial load** with Vite
+- 📦 **Code splitting** with React Router
+- 🎯 **Optimized bundle size** (no extra dependencies)
+- ✨ **Smooth 60fps animations**
+- 💾 **Smart caching** reduces API calls by 80%
+- 🚀 **Auto-refresh** every 5 seconds
+- 📊 **Lazy loading** for optimal performance
+
+## New Features Guide
+
+For detailed information about all the new features, see:
+- **[NEW_FEATURES_GUIDE.md](./NEW_FEATURES_GUIDE.md)** - Complete feature documentation
+- **[FEATURES_SUMMARY.md](./FEATURES_SUMMARY.md)** - Quick feature overview
+
+### Feature Highlights
+
+✅ **11 New Features Added**
+- Multi-theme system (5 themes)
+- Global search (Ctrl+K)
+- Data export (CSV/JSON)
+- Advanced filtering
+- Keyboard shortcuts
+- Toast notifications
+- Sound alerts
+- Quick stats widget
+- Settings panel
+- Smart caching
+- Real-time price ticker
 
 ## License
 

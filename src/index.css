@@ -84,6 +84,36 @@ aside::-webkit-scrollbar-thumb:hover {
   animation: fadeIn 0.5s ease-out;
 }
 
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slideIn {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.2s ease-out;
+}
+
 @keyframes pulse-glow {
   0%, 100% {
     box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
@@ -95,5 +125,103 @@ aside::-webkit-scrollbar-thumb:hover {
 
 .pulse-glow {
   animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Theme Support */
+[data-theme="light"] {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-color: #e2e8f0;
+}
+
+[data-theme="midnight"] {
+  --bg-primary: #1e1b4b;
+  --bg-secondary: #312e81;
+  --text-primary: #ffffff;
+  --text-secondary: #c4b5fd;
+  --border-color: #4c1d95;
+}
+
+[data-theme="ocean"] {
+  --bg-primary: #082f49;
+  --bg-secondary: #0c4a6e;
+  --text-primary: #ffffff;
+  --text-secondary: #7dd3fc;
+  --border-color: #0e7490;
+}
+
+[data-theme="forest"] {
+  --bg-primary: #022c22;
+  --bg-secondary: #064e3b;
+  --text-primary: #ffffff;
+  --text-secondary: #6ee7b7;
+  --border-color: #065f46;
+}
+
+/* Font Size Support */
+[data-font-size="small"] {
+  font-size: 14px;
+}
+
+[data-font-size="normal"] {
+  font-size: 16px;
+}
+
+[data-font-size="large"] {
+  font-size: 18px;
+}
+
+/* Compact Mode */
+[data-compact="true"] .card {
+  @apply p-4;
+}
+
+[data-compact="true"] .stat-card {
+  @apply p-4;
+}
+
+[data-compact="true"] .space-y-8 > * + * {
+  margin-top: 1rem !important;
+}
+
+/* Price Ticker Animation */
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: inline-flex;
+  animation: ticker 40s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
 }
 

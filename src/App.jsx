@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom'
-import { Menu, X, Activity, Wallet, Users, TrendingUp, ArrowLeftRight, Database, Droplet, Heart, Eye, GitCompare, Calculator, PieChart, Coins, Bell, Trophy } from 'lucide-react'
+import { Menu, X, Activity, Wallet, Users, TrendingUp, ArrowLeftRight, Database, Droplet, Heart, Eye, GitCompare, Calculator, PieChart, Coins, Bell, Trophy, Search } from 'lucide-react'
 import Dashboard from './pages/Dashboard'
 import Pools from './pages/Pools'
 import AddressExplorer from './pages/AddressExplorer'
@@ -18,6 +18,12 @@ import Portfolio from './pages/Portfolio'
 import TokenExplorer from './pages/TokenExplorer'
 import PriceAlertsManager from './pages/PriceAlertsManager'
 import Leaderboard from './pages/Leaderboard'
+import GlobalSearchModal from './components/GlobalSearchModal'
+import KeyboardShortcuts from './components/KeyboardShortcuts'
+import SettingsPanel from './components/SettingsPanel'
+import QuickStatsWidget from './components/QuickStatsWidget'
+import PriceTicker from './components/PriceTicker'
+import { useGlobalSearch } from './contexts/GlobalSearchContext'
 
 const navigation = [
   { name: 'Dashboard', href: '/', icon: Activity },
@@ -115,16 +121,22 @@ function Sidebar({ sidebarOpen, setSidebarOpen }) {
   )
 }
 
-function App() {
+function AppContent() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const { setIsOpen: setSearchOpen } = useGlobalSearch()
 
   return (
-    <Router>
+    <>
       <div className="min-h-screen flex">
         <Sidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
 
         {/* Main Content Area */}
         <div className="flex-1 flex flex-col lg:ml-64">
+          {/* Price Ticker (Desktop) */}
+          <div className="hidden lg:block sticky top-0 z-30">
+            <PriceTicker />
+          </div>
+
           {/* Top Bar (Mobile) */}
           <header className="sticky top-0 z-30 bg-slate-900/80 backdrop-blur-md border-b border-slate-800 lg:hidden">
             <div className="flex items-center justify-between h-16 px-4">
@@ -142,7 +154,12 @@ function App() {
                   Alkanes Explorer
                 </span>
               </Link>
-              <div className="w-10" />
+              <button
+                onClick={() => setSearchOpen(true)}
+                className="p-2 text-slate-300 hover:text-white"
+              >
+                <Search className="w-6 h-6" />
+              </button>
             </div>
           </header>
 
@@ -181,6 +198,20 @@ function App() {
           </footer>
         </div>
       </div>
+
+      {/* Global Components */}
+      <GlobalSearchModal />
+      <KeyboardShortcuts />
+      <SettingsPanel />
+      <QuickStatsWidget />
+    </>
+  )
+}
+
+function App() {
+  return (
+    <Router>
+      <AppContent />
     </Router>
   )
 }
